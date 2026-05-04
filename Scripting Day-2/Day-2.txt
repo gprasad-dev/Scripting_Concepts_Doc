@@ -1,0 +1,210 @@
+Scripting concepts 
+==============
+1) Variables
+2) Operators
+3) Conditional Statements
+4) Looping statements 
+5) Command line args
+6) Functions
+
+1) Variables
+==========
+* variables are used to store values/data.
+* variable will represent data in key-value format 
+
+How to display the variable ? 
+-----------------------------------
+a=10 ( so here a is the variable )(= is operator)(10 is the value)
+b=20( so here b is the variable )(= is operator)(20 is the value)
+name=sumit( so here name is the variable )(= is operator)(sumit is the value)
+gender=male( so here gender is the variable )(= is operator)(male is the value)
+
+Note : we don't have data type in shell scripting .
+
+==>  We have 2 types of variables 
+----------------------------------------
+1) System defined variables / Environment variables 
+2) User defined variables
+
+1) System defined variables / Environment variables 
+==========================================
+* We can define all the environment variables using below command " $env " .
+* The variables which is already declared by our system is called as system defined variables.
+* According to our requirement if the variable is already present in our system that type of variable is called as system defined variables.
+
+2) User defined variables
+===================
+* The variables which is already not declared by our system and According to our requirement we are creating that variable is called as user defined variables.
+*we can declare the variable using below sysntax
+  syantax : variable_name=value 
+examples ---->
+name=gyana
+gender=male
+age=25
+id=10.5
+
+How to access the variable ?
+=====================
+The syntax to access a variable is below
+
+ echo $Varible_name
+
+How we can create a variable using terminal ??
+====================================
+export course=devops
+
+How to access course variable ?
+=====================
+The syntax to access a variable is below
+
+ echo $course
+
+How to remove a variable ?
+=====================
+The syntax to remove a variable is below 
+
+unset variable_name
+
+Note: If we use export command in terminal for setting the variables then those variables will be removed once we close our terminal .
+These type of variables are called temporary variable .
+
+How to set variables permanently ?
+===========================
+
+we will use ".bashrc" file to set variables  permanently for the users.
+
+ls -la 
+cat -n .bashrc
+vi .bashrc 
+course=devops
+trainner=sarangi
+source.bashrc
+echo $course 
+
+Rules of the variables
+===================
+variable name should not start with digit 
+Ex: 123sarangi (invalid variable name) , sarangi123(valid variable name)
+variable name should not contains below 3 special symbols 
+ex: @ , (hyphen), #
+
+It is recommended using uppercase character for variables names.
+ 
+Operators
+=========
+Operators are used to perform some operations on the variables.
+10+20=30 ( there are two variables are used here)
+
+Arithmetic operators 
+=================
+Additions +
+Subtraction -
+Multiplication *
+Division /
+Modula %
+
+Script06.sh
+===========
+Do the addition of two numbers .
+#! /bin/bash
+echo "Enter 1st number"
+read Fnum
+echo "Enter 2nd number"
+read Snum
+echo " Sum of $Fnum and $Snum is : $((Fnum+Snum))"
+
+output
+---------
+testuser@server:~$ vi script06.sh
+testuser@server:~$ sh script06.sh
+Enter 1st number
+100
+Enter 2nd number
+200
+ Sum of 100 and 200 is : 300
+
+Script07.sh
+===========
+Do the addition of three numbers 10 , 20 ,30 .
+#! /bin/bash
+echo " addition of three num is : $((10+20+30))"
+
+output
+---------
+
+testuser@server:~$ vi script07.sh
+testuser@server:~$ sh script07.sh
+ addition of three num is : 60
+
+Script08.sh
+===========
+Do the addition of three numbers 10 , 20 ,30 using variable concept.
+#! /bin/bash
+a=10
+b=20
+c=30
+echo "addition of three no is $((a+b+c))"
+
+testuser@server:~$ vi script08.sh
+testuser@server:~$ sh script08.sh
+addition of three no is 60
+
+Relational Operator / Comparison Operator
+==================================
+Equals (== or eq)
+Not Equals (!=)
+Greater Than  (> or gt or ge)
+Less Than (< or lt or le)
+
+Script09.sh
+===========
+Write a script where the user will input the values and he will get the result like below 
+add , sub , mul , div , mod
+
+#! /bin/bash
+
+echo "Enter 1st number"
+read a
+echo "Enter 2nd number"
+read b
+echo "addition of two no is $((a+b))"
+echo "Subraction of two no is $((a-b))"
+echo "Divisionion of two no is $((a/b))"
+echo "Multipicationion of two no is $((a*b))"
+echo "Multipicationion of two no is $((a%b))"
+
+
+OutPut
+----------------
+Enter 1st number
+37
+Enter 2nd number
+15
+addition of two no is 52
+Subraction of two no is 22
+Divisionion of two no is 2
+Multipicationion of two no is 555
+Multipicationion of two no is 7
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
