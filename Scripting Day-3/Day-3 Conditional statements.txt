@@ -1,0 +1,450 @@
+Conditional statements 
+==================
+Conditional statements are used to execute commands based on condition.
+
+example -->
+
+read AGE
+if age is above 18 years then print msg as " eligible for vote"
+if age is below 18 years then print msg as " not eligible for vote"
+
+to implement conditional statements we will use 
+if-elif-else
+
+syntax --->
+
+if [condition-1]; then
+// statements
+elif [condition-2]; then
+// statements 
+else 
+// statements
+
+script10.sh
+=========
+Write a script to validate the person is eligible for voting or not .
+
+#!/bin/bash
+
+echo "Enter your age:"
+read AGE
+
+if [ $AGE -ge 18 ]; then
+echo "Person is eligible for voting."
+else
+echo "Person is not eligible for voting."
+fi
+
+output
+======
+testuser@server:~$ sh script10.sh
+Enter your age:
+20
+Person is eligible for voting.
+testuser@server:~$ sh script10.sh
+Enter your age:
+10
+Person is not eligible for voting.
+testuser@server:~$
+
+
+Script11.sh
+=========
+Take a number from user and check that number is even or odd ?
+
+#!/bin/bash
+echo " Enter a number"
+
+read NUM
+if (( $NUM % 2 == 0 )); then 
+echo "$NUM is even number"
+else 
+echo "$NUM is odd number"
+fi
+
+output
+======
+testuser@server:~$ bash script11.sh
+ Enter a number
+2
+2 is even number
+testuser@server:~$ bash script11.sh
+ Enter a number
+70
+70 is even number
+testuser@server:~$ bash script11.sh
+ Enter a number
+11
+11 is odd number
+testuser@server:~$ bash script11.sh
+ Enter a number
+9
+9 is odd number
+
+Script12.sh
+==========
+Take a number from user and check that number is positive or negative or zero ?
+
+#!/bin/bash
+echo " Enter a number"
+read A
+if  [ $A -gt 0]; then
+echo "number is a positive number"
+elif  [ $A -lt 0]; then
+echo "number is a negative number"
+else 
+echo "number is ZERO"
+fi
+
+output
+======
+testuser@server:~$ vi script12.sh
+testuser@server:~$ bash script12.sh
+ Enter a number
+2
+number is a positive number
+testuser@server:~$ bash script12.sh
+ Enter a number
+3
+number is a positive number
+testuser@server:~$ bash script12.sh
+ Enter a number
+-2
+number is a negative number
+testuser@server:~$ bash script12.sh
+ Enter a number
+0
+number is ZERO
+testuser@server:~$ bash script12.sh
+ Enter a number
+-0
+number is ZERO
+testuser@server:~$
+
+Looping statements 
+================
+Loops are used to execute statements multiple times.
+in scripting we can use 2 types of loops 
+Range based loop (ex. for)
+Conditional based loop (ex. while)
+
+Range based loop (ex. for)
+======================
+for loop syntax
+-------------------
+for(( initialition;condition;modification))
+do
+//statements
+done
+
+script13.sh
+=========
+print numbers from 1 to 10
+
+#! /bin/bash
+for (( i =1; i<=10; i++ ))
+do 
+echo $i
+done 
+
+output
+---------
+testuser@server:~$ bash script13.sh
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+
+script14.sh
+=========
+print numbers from 10 to 1
+
+#! /bin/bash
+for (( i =10; i>=1; i-- ))
+do
+echo $i
+done
+
+output
+---------
+testuser@server:~$ bash script14.sh
+10
+9
+8
+7
+6
+5
+4
+3
+2
+1
+
+2. Conditional based loop (ex. while)
+=============================
+while loop is used to execute statements until condition is true 
+
+syntax : 
+
+while [ condition ]
+do
+//statemets 
+done 
+
+script15.sh
+=========
+print numbers from 1 to 10 using while loop
+
+#! /bin/bash
+
+N=1
+while [ $N -le 10 ]
+do 
+echo $N
+let N++
+done 
+
+output
+---------
+testuser@server:~$ bash script15.sh
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+
+script16.sh
+=========
+print numbers from 10 to 1 using while loop
+
+#! /bin/bash
+
+N=10
+while [ $N -ge 1 ]
+do
+echo $N
+let N--
+done
+
+output
+---------
+testuser@server:~$ bash script16.sh
+10
+9
+8
+7
+6
+5
+4
+3
+2
+1
+
+what is command line arguments in scripting ?
+====================================
+Command line arguments are used to supply values to script file at the time of script execution.
+
+ex: 
+
+bash while-demo.sh 30 20 10
+
+=> we can read command line arguments in script like below 
+
+$# : Total no. of cmd args
+$1 : Read first cmd arg
+$2 : Read second cmd arg
+$3: Read third cmd arg
+$* : Read all cmd arg
+ 
+-------------------------------------------------------
+Script17.sh
+=========== 
+Pass the value " kubebytes is a best training center" using command line arguments . 
+#! /bin/bash
+echo "Total no. of arguments $#"
+echo "==================="
+echo " First Arg $1"
+echo "==================="
+echo " Second Arg $2"
+echo "==================="
+echo "third arg $3"
+echo "==================="
+echo " all cmd arg $*"
+echo "==================="
+
+output
+---------
+testuser@server:~$ bash script17.sh kubebytes is a devops trainning center
+Total no. of arguments 6
+===================
+ First Arg kubebytes
+===================
+ Second Arg is
+===================
+third arg a
+===================
+ all cmd arg kubebytes is a devops trainning center
+===================
+testuser@server:~$
+
+script18.sh
+===========
+Sum of two numbers using command line arguments
+
+#!/bin/bash
+echo "Result: $(($1+$2))"
+
+testuser@server:~$ bash script18.sh 10 20
+Result: 30
+testuser@server:~$
+
+script19.sh
+=========
+write a shell scripting to check given number is prime or not.
+
+#!/bin/bash
+
+echo "Enter a number:"
+read num
+
+# Check if number is less than 2
+if [ $num -lt 2 ]; then
+    echo "$num is not a prime number"
+    exit
+fi
+
+# Assume number is prime
+is_prime=1
+
+for (( i=2; i<=num/2; i++ ))
+do
+    if [ $((num % i)) -eq 0 ]; then
+        is_prime=0
+        break
+    fi
+done
+
+if [ $is_prime -eq 1 ]; then
+    echo "$num is a prime number"
+else
+    echo "$num is not a prime number"
+fi
+
+script20.sh
+==========
+write a shell scripting to check given text is palindrome or not 
+ex; madam , liril , kubebytes
+
+#!/bin/bash
+
+echo "Enter a text:"
+read text
+
+# Reverse the text
+rev_text=$(echo "$text" | rev)
+
+# Compare original and reversed text
+if [ "$text" = "$rev_text" ]; then
+    echo "$text is a palindrome"
+else
+    echo "$text is not a palindrome"
+fi
+
+script21.sh
+=========
+write a shell script to take backup of your current working directory
+
+#!/bin/bash
+
+# Get current directory name
+dir_name=$(basename "$PWD")
+
+# Create backup file name with date
+backup_name="${dir_name}_backup_$(date +%Y%m%d_%H%M%S).tar.gz"
+
+# Create backup using tar
+tar -czvf "$backup_name" "$PWD"
+
+echo "Backup created successfully: $backup_name"
+
+script22.sh
+=========
+write a shell scripting to check with given name file is available or not , if not available then create that file.
+
+
+#!/bin/bash
+
+echo "Enter file name:"
+read filename
+
+# Check if file exists
+if [ -f "$filename" ]; then
+    echo "File '$filename' already exists"
+else
+    echo "File '$filename' not found. Creating file..."
+    touch "$filename"
+    echo "File '$filename' created successfully"
+fi
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
